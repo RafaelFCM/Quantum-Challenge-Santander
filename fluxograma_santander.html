@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxograma - Dashboard Santander</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #e60012;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .step {
+            background: linear-gradient(135deg, #e60012, #ff6b6b);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 8px 16px rgba(230, 0, 18, 0.3);
+            transition: transform 0.3s ease;
+            text-align: center;
+            min-width: 300px;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(230, 0, 18, 0.4);
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #e60012;
+            margin: 10px 0;
+        }
+        
+        .substeps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .substep {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            box-shadow: 0 4px 8px rgba(78, 205, 196, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .substep:hover {
+            transform: translateY(-3px);
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            color: #333;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(252, 182, 159, 0.3);
+        }
+        
+        .metric-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .calculation-details {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 16px rgba(240, 147, 251, 0.3);
+        }
+        
+        .calculation-details h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .calculation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .calculation-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .calculation-item h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .formula {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        
+        .example {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+        
+        .results {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .results h3 {
+            color: #e60012;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .result-item h4 {
+            color: #e60012;
+            margin-bottom: 10px;
+        }
+        
+        .data-flow {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .data-flow h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .data-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .data-stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .data-stat .number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .step {
+                min-width: 250px;
+                padding: 15px 20px;
+            }
+            
+            .substeps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Fluxograma - Dashboard Santander</h1>
+        
+        <div class="flowchart">
+            <!-- Seção de Dados de Entrada -->
+            <div class="data-flow">
+                <h3>📊 Dados de Entrada - Estatísticas Detalhadas</h3>
+                <div class="data-stats">
+                    <div class="data-stat">
+                        <div class="number">150k</div>
+                        <div>Registros Totais</div>
+                    </div>
+                    <div class="data-stat">
+                        <div class="number">10k</div>
+                        <div>CNPJs Únicos</div>
+                    </div>
+                    <div class="data-stat">
+                        <div class="number">R$ 5.6B</div>
+                        <div>Volume Total</div>
+                    </div>
+                    <div class="data-stat">
+                        <div class="number">5</div>
+                        <div>Meses de Dados</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Etapa 1: Dados Brutos -->
+            <div class="step">
+                📁 Dados Brutos
+            </div>
+            <div class="substeps">
+                <div class="substep">Base_Infos.csv<br/>50k registros<br/>10k CNPJs únicos<br/>5 meses (Jan-Mai 2025)</div>
+                <div class="substep">Base_Transacoes.csv<br/>100k transações<br/>Relacionamentos comerciais<br/>3 meses (Mar-Mai 2025)</div>
+                <div class="substep">Bases_Legenda.csv<br/>Definições das variáveis<br/>Documentação técnica</div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 2: Processamento -->
+            <div class="step">
+                🔄 Processamento e Limpeza
+            </div>
+            <div class="substeps">
+                <div class="substep">Conversão de datas</div>
+                <div class="substep">Remoção de duplicatas</div>
+                <div class="substep">Validação de dados</div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 3: Análise -->
+            <div class="step">
+                📊 Análise Exploratória
+            </div>
+            <div class="substeps">
+                <div class="substep">Estatísticas descritivas</div>
+                <div class="substep">Distribuição por setores</div>
+                <div class="substep">Análise temporal</div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 4: Métricas -->
+            <div class="step">
+                🧮 Cálculo de Métricas Avançadas
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-icon">📊</div>
+                    <strong>HHI</strong><br/>Concentração de Relacionamentos
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">🔥</div>
+                    <strong>Burn Rate</strong><br/>Consumo mensal de capital
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">⏰</div>
+                    <strong>Runway</strong><br/>Meses restantes
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">📈</div>
+                    <strong>Roll3</strong><br/>Média móvel 3 períodos
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">💚</div>
+                    <strong>Saúde</strong><br/>Score 0-100
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">⚠️</div>
+                    <strong>Risco</strong><br/>Score 0-100
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">🌱</div>
+                    <strong>Momento</strong><br/>Iniciante/Desenvolvimento/Madura/Declínio
+                </div>
+                <div class="metric">
+                    <div class="metric-icon">🏆</div>
+                    <strong>Score Santander</strong><br/>Avaliação completa 0-100
+                </div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 5: Visualizações -->
+            <div class="step">
+                📈 Visualizações Interativas
+            </div>
+            <div class="substeps">
+                <div class="substep">Dashboard Geral<br/>Visão macro da carteira</div>
+                <div class="substep">Análise Individual<br/>Deep dive por CNPJ</div>
+                <div class="substep">Rede de Relacionamentos<br/>Mapa de conexões</div>
+                <div class="substep">Heatmap Temporal<br/>Padrões de atividade</div>
+                <div class="substep">Fluxos de Transações<br/>Maiores movimentações</div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 6: Sistema RAG -->
+            <div class="step">
+                🤖 Sistema RAG com IA
+            </div>
+            <div class="substeps">
+                <div class="substep">Preparação de Contexto<br/>Dados estruturados</div>
+                <div class="substep">ChatGPT-4<br/>Análise inteligente</div>
+                <div class="substep">Interface de Chat<br/>Perguntas em linguagem natural</div>
+                <div class="substep">Histórico de Conversas<br/>Memória de análises</div>
+            </div>
+            
+            <div class="arrow">⬇️</div>
+            
+            <!-- Etapa 7: Insights -->
+            <div class="step">
+                💡 Insights para Decisões
+            </div>
+        </div>
+        
+        <!-- Seção Detalhada de Cálculos -->
+        <div class="calculation-details">
+            <h3>🧮 Detalhamento dos Cálculos das Métricas Avançadas</h3>
+            
+            <div class="calculation-grid">
+                <!-- HHI -->
+                <div class="calculation-item">
+                    <h4>📊 HHI - Herfindahl-Hirschman Index</h4>
+                    <p><strong>Objetivo:</strong> Medir concentração de relacionamentos comerciais</p>
+                    <div class="formula">
+                        HHI = Σ(participação_i)²<br/>
+                        onde participação_i = valor_i / valor_total
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong> Se CNPJ tem 3 relacionamentos com valores R$ 100k, R$ 200k, R$ 700k:<br/>
+                        Participações: 10%, 20%, 70%<br/>
+                        HHI = 0.1² + 0.2² + 0.7² = 0.01 + 0.04 + 0.49 = 0.54
+                    </div>
+                    <p><strong>Interpretação:</strong> 0 = diversificado, 1 = concentrado</p>
+                </div>
+                
+                <!-- Burn Rate -->
+                <div class="calculation-item">
+                    <h4>🔥 Burn Rate</h4>
+                    <p><strong>Objetivo:</strong> Taxa de consumo mensal de capital</p>
+                    <div class="formula">
+                        Burn Rate = |Média dos Deltas Negativos|<br/>
+                        onde Delta = Saldo_mês_atual - Saldo_mês_anterior
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong> Deltas mensais: [-1000, -2000, -1500]<br/>
+                        Burn Rate = |-1500| = R$ 1.500/mês
+                    </div>
+                    <p><strong>Interpretação:</strong> Quanto a empresa "queima" de capital por mês</p>
+                </div>
+                
+                <!-- Runway -->
+                <div class="calculation-item">
+                    <h4>⏰ Runway</h4>
+                    <p><strong>Objetivo:</strong> Meses restantes antes de ficar sem dinheiro</p>
+                    <div class="formula">
+                        Runway = Saldo_Atual / Burn_Rate_Mensal<br/>
+                        Se Burn Rate = 0: Runway = ∞
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong> Saldo = R$ 15.000, Burn Rate = R$ 1.500<br/>
+                        Runway = 15.000 / 1.500 = 10 meses
+                    </div>
+                    <p><strong>Interpretação:</strong> Tempo de sobrevivência com capital atual</p>
+                </div>
+                
+                <!-- Roll3 -->
+                <div class="calculation-item">
+                    <h4>📈 Roll3 - Rolling 3-Period Average</h4>
+                    <p><strong>Objetivo:</strong> Média móvel para identificar tendências</p>
+                    <div class="formula">
+                        Roll3_t = (Valor_t-2 + Valor_t-1 + Valor_t) / 3<br/>
+                        Suaviza variações e mostra tendências
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong> Saldos: [1000, 1200, 1100, 1300]<br/>
+                        Roll3_3 = (1000 + 1200 + 1100) / 3 = 1100<br/>
+                        Roll3_4 = (1200 + 1100 + 1300) / 3 = 1200
+                    </div>
+                    <p><strong>Interpretação:</strong> Tendência suavizada vs valores originais</p>
+                </div>
+                
+                <!-- Saúde da Empresa -->
+                <div class="calculation-item">
+                    <h4>💚 Saúde da Empresa (Score 0-100)</h4>
+                    <p><strong>Objetivo:</strong> Avaliação completa da saúde financeira</p>
+                    <div class="formula">
+                        Score = min(100, (Crescimento × 0.3) + (Estabilidade × 0.25) +<br/>
+                               (Posição × 0.25) + (Tendência × 0.2))<br/>
+                        onde cada componente é limitado a 0-100
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong><br/>
+                        Crescimento: 15% → Score = 80<br/>
+                        Estabilidade (CV): 0.2 → Score = 80<br/>
+                        Posição: 25% → Score = 12.5 (ratio × 0.5)<br/>
+                        Tendência: 80% → Score = 80<br/>
+                        Score Final = min(100, 72.5) = 72.5
+                    </div>
+                    <p><strong>Classificação:</strong> ≥80 Alta, 60-79 Média, <60 Baixa</p>
+                </div>
+                
+                <!-- Risco de Dependência -->
+                <div class="calculation-item">
+                    <h4>⚠️ Risco de Dependência (Score 0-100)</h4>
+                    <p><strong>Objetivo:</strong> Medir risco de concentração com parceiros</p>
+                    <div class="formula">
+                        Score = min(100, (HHI_Médio × 0.5) + (Parceiros × 0.3) +<br/>
+                               (Volume × 0.2))<br/>
+                        onde 100 = alto risco, cada componente limitado a 0-100
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong><br/>
+                        HHI Médio: 0.6 → Score = 60<br/>
+                        Parceiros: 5 → Score = 85 (100 - 5×3)<br/>
+                        Volume: R$ 500k → Score = 50 (100 - 500k/100k)<br/>
+                        Score Final = min(100, 60) = 60 (Médio)
+                    </div>
+                    <p><strong>Classificação:</strong> <40 Baixo, 40-69 Médio, ≥70 Alto</p>
+                </div>
+                
+                <!-- Momento de Vida -->
+                <div class="calculation-item">
+                    <h4>🌱 Momento de Vida da Empresa</h4>
+                    <p><strong>Objetivo:</strong> Classificar estágio atual da empresa</p>
+                    <div class="formula">
+                        Se idade ≤ 2 meses: "Iniciante"<br/>
+                        Se crescimento > 20% + CV < 0.3: "Desenvolvimento"<br/>
+                        Se crescimento > 0 + CV < 0.5: "Madura"<br/>
+                        Se crescimento < -10%: "Declínio"<br/>
+                        Senão: "Madura"
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong><br/>
+                        Idade: 4 meses<br/>
+                        Crescimento: +25%<br/>
+                        CV: 0.25<br/>
+                        Resultado: "Desenvolvimento"
+                    </div>
+                    <p><strong>Interpretação:</strong> Estágio para produtos adequados</p>
+                </div>
+                
+                <!-- Score Santander -->
+                <div class="calculation-item">
+                    <h4>🏆 Score de Cliente Santander (SCS)</h4>
+                    <p><strong>Objetivo:</strong> Avaliação completa para decisões de crédito</p>
+                    <div class="formula">
+                        SCS = Liquidez + Relacionamentos + Tendências +<br/>
+                             Atividade + Risco<br/>
+                        Cada dimensão: 0-20 pontos
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo:</strong><br/>
+                        Liquidez: 18/20 (runway > 12 meses)<br/>
+                        Relacionamentos: 15/20 (bem diversificado)<br/>
+                        Tendências: 16/20 (crescimento estável)<br/>
+                        Atividade: 12/20 (volume médio)<br/>
+                        Risco: 14/20 (baixo risco)<br/>
+                        SCS Total = 75/100
+                    </div>
+                    <p><strong>Classificação:</strong> ≥70 Premium, 50-69 Padrão, <50 Básico</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção Sistema RAG Detalhado -->
+        <div class="data-flow">
+            <h3>🤖 Sistema RAG - Retrieval-Augmented Generation</h3>
+            <div class="calculation-grid">
+                <div class="calculation-item">
+                    <h4>📋 Preparação de Contexto</h4>
+                    <p><strong>Processo:</strong> Estruturação inteligente dos dados</p>
+                    <div class="formula">
+                        1. Dados Gerais: Estatísticas da carteira<br/>
+                        2. Top CNPJs: Análise detalhada dos 20 maiores<br/>
+                        3. Métricas Calculadas: HHI, Burn Rate, Runway, etc.<br/>
+                        4. Análise por Setor: Estatísticas por CNAE<br/>
+                        5. Ranking para Crédito: Score composto<br/>
+                        6. Empresas em Risco: Alertas específicos
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo de Contexto:</strong><br/>
+                        "CNPJ_08809: Faturamento R$ 199.929.313,00,<br/>
+                        Saldo Atual R$ 2.500.000,00, Crescimento +15,2%,<br/>
+                        HHI 0,234, Runway 18,5 meses..."
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>🧠 ChatGPT-4 Integration</h4>
+                    <p><strong>Processo:</strong> Análise inteligente com contexto</p>
+                    <div class="formula">
+                        System Prompt: "Analista financeiro Santander"<br/>
+                        User Prompt: Contexto + Pergunta do usuário<br/>
+                        Response: Análise detalhada com CNPJs específicos
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo de Pergunta:</strong><br/>
+                        "Cite os 3 melhores CNPJs para crédito"<br/>
+                        <strong>Resposta:</strong> CNPJ_08809, CNPJ_07238, CNPJ_04734<br/>
+                        com métricas específicas e justificativas
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>💬 Interface de Chat</h4>
+                    <p><strong>Funcionalidades:</strong> Interação natural</p>
+                    <div class="formula">
+                        • Perguntas em português brasileiro<br/>
+                        • Histórico de conversas (últimas 10)<br/>
+                        • Sugestões de perguntas<br/>
+                        • Exemplos práticos<br/>
+                        • Contexto dinâmico por CNPJ
+                    </div>
+                    <div class="example">
+                        <strong>Tipos de Perguntas:</strong><br/>
+                        "Qual CNPJ tem maior risco?"<br/>
+                        "Compare os top 5 por faturamento"<br/>
+                        "Quais setores são mais seguros?"
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>📚 Memória e Histórico</h4>
+                    <p><strong>Processo:</strong> Gestão de contexto</p>
+                    <div class="formula">
+                        • Armazenamento de perguntas e respostas<br/>
+                        • Timestamps das conversas<br/>
+                        • Limpeza automática (últimas 10)<br/>
+                        • Contexto persistente por sessão
+                    </div>
+                    <div class="example">
+                        <strong>Exemplo de Histórico:</strong><br/>
+                        "21:30:15 - Qual CNPJ tem maior risco?<br/>
+                        Resposta: CNPJ_12345 com runway 2 meses..."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results">
+            <h3>🎯 Resultados Finais para o Santander</h3>
+            <div class="results-grid">
+                <div class="result-item">
+                    <h4>🎯 Ranking de CNPJs para Crédito</h4>
+                    <p>Identificação automática dos melhores candidatos para concessão de crédito baseada em múltiplos fatores: faturamento, crescimento, estabilidade e relacionamentos.</p>
+                </div>
+                <div class="result-item">
+                    <h4>⚠️ Identificação de Riscos</h4>
+                    <p>Detecção proativa de empresas em situação de risco com alertas específicos: saldo negativo, runway baixo, declínio significativo.</p>
+                </div>
+                <div class="result-item">
+                    <h4>💼 Recomendações de Produtos</h4>
+                    <p>Sugestões personalizadas de produtos bancários adequados ao perfil de cada CNPJ: crédito, investimentos, produtos premium.</p>
+                </div>
+                <div class="result-item">
+                    <h4>📈 Oportunidades de Negócio</h4>
+                    <p>Identificação de setores promissores e empresas com potencial de crescimento para expansão da carteira.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Impacto e Estatísticas -->
+        <div class="data-flow">
+            <h3>📈 Impacto e Estatísticas do Projeto</h3>
+            <div class="data-stats">
+                <div class="data-stat">
+                    <div class="number">8</div>
+                    <div>Métricas Avançadas<br/>Criadas</div>
+                </div>
+                <div class="data-stat">
+                    <div class="number">15</div>
+                    <div>Visualizações<br/>Interativas</div>
+                </div>
+                <div class="data-stat">
+                    <div class="number">3</div>
+                    <div>Páginas de<br/>Dashboard</div>
+                </div>
+                <div class="data-stat">
+                    <div class="number">100%</div>
+                    <div>Automatização<br/>de Análises</div>
+                </div>
+            </div>
+            
+            <div class="calculation-grid" style="margin-top: 20px;">
+                <div class="calculation-item">
+                    <h4>⚡ Ganhos de Produtividade</h4>
+                    <div class="formula">
+                        • Análise de CNPJ: 2 horas → 5 minutos<br/>
+                        • Identificação de riscos: Manual → Automática<br/>
+                        • Ranking para crédito: Semanal → Instantâneo<br/>
+                        • Relatórios: Dias → Segundos
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>🎯 Precisão das Análises</h4>
+                    <div class="formula">
+                        • 8 métricas quantitativas por CNPJ<br/>
+                        • Análise de 10.000 CNPJs simultaneamente<br/>
+                        • Detecção automática de padrões<br/>
+                        • Alertas proativos de risco
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>🤖 Capacidades de IA</h4>
+                    <div class="formula">
+                        • ChatGPT-4 para análises avançadas<br/>
+                        • Linguagem natural em português<br/>
+                        • Contexto dinâmico por CNPJ<br/>
+                        • Histórico de conversas
+                    </div>
+                </div>
+                
+                <div class="calculation-item">
+                    <h4>📊 Cobertura de Dados</h4>
+                    <div class="formula">
+                        • 100% dos CNPJs da carteira<br/>
+                        • 5 meses de histórico<br/>
+                        • Análise temporal completa<br/>
+                        • Relacionamentos comerciais mapeados
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p><strong>📊 Métricas Principais:</strong> 10.000 CNPJs | 100.000 transações | R$ 5.693.144.404 | 5 meses de dados</p>
+            <p><strong>🚀 Tecnologias:</strong> Python | Streamlit | Plotly | OpenAI GPT-4 | NetworkX | Pandas</p>
+            <p><em>Desenvolvido para o Santander 🏦</em></p>
+        </div>
+    </div>
+</body>
+</html>
